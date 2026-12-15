@@ -10,38 +10,62 @@
 <body>
 <header class="bar">
   <span class="brand">futurism</span>
-  <span class="lang" role="group" aria-label="Language">
-    <button type="button" data-set="id" aria-pressed="true">ID</button>
-    <button type="button" data-set="en" aria-pressed="false">EN</button>
-  </span>
+  <nav>
+    <a href="#tentang"><span lang="id">Tentang</span><span lang="en">About</span></a>
+    <a href="#proyek"><span lang="id">Proyek</span><span lang="en">Projects</span></a>
+    <span class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="id" aria-pressed="true">ID</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </span>
+  </nav>
 </header>
 
 <main>
   <h1>futurism</h1>
-  <p lang="id">Elektronika DIY: rakit, solder, cetak 3D.</p>
-  <p lang="en">DIY electronics: build, solder, 3D print.</p>
 
-  <!-- Tambah proyek: ganti baris "Segera" dengan satu <tr> per proyek -->
-  <table>
-    <thead>
-      <tr>
-        <th>No.</th>
-        <th><span lang="id">Proyek</span><span lang="en">Project</span></th>
-        <th>Status</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>—</td>
-        <td><span lang="id">Belum ada isi</span><span lang="en">Nothing here yet</span></td>
-        <td><span class="tag"><span lang="id">Segera</span><span lang="en">Soon</span></span></td>
-      </tr>
-    </tbody>
-  </table>
+  <section id="tentang">
+    <h2><span lang="id">Tentang</span><span lang="en">About</span></h2>
+    <p lang="id">Elektronika DIY: rakit, solder, cetak 3D. Catatan proyek ditulis apa adanya, termasuk mana yang sudah dicoba dan mana yang belum.</p>
+    <p lang="en">DIY electronics: build, solder, 3D print. Project notes are written as they are, including what has and has not been tried.</p>
+  </section>
+
+  <section id="proyek">
+    <h2><span lang="id">Proyek</span><span lang="en">Projects</span></h2>
+
+    <!-- Filter dibuat otomatis oleh filter.js kalau ada 2 kategori atau lebih -->
+    <div class="filters" id="filters" hidden></div>
+
+    <div class="grid" id="grid">
+      <!--
+        TEMPLATE KARTU: salin satu <a class="card"> ke dalam #grid.
+        data-cat = kategori untuk filter (misal "audio", "power", "mod").
+        Status: class "tag ok" = sudah jalan, "tag" saja = desain/draf.
+
+        <a class="card" href="proyek/nama/" data-cat="mod">
+          <img src="img/nama.jpg" width="800" height="600" alt="">
+          <div class="body">
+            <div class="top"><span class="no">DS-01</span>
+              <span class="tag ok"><span lang="id">Jalan</span><span lang="en">Works</span></span></div>
+            <h3><span lang="id">Judul</span><span lang="en">Title</span></h3>
+            <p><span lang="id">Satu kalimat.</span><span lang="en">One sentence.</span></p>
+          </div>
+        </a>
+      -->
+
+      <div class="card empty" id="empty">
+        <div class="body">
+          <div class="top"><span class="no">—</span><span class="tag"><span lang="id">Segera</span><span lang="en">Soon</span></span></div>
+          <h3><span lang="id">Belum ada proyek</span><span lang="en">No projects yet</span></h3>
+          <p><span lang="id">Proyek pertama akan tampil di sini.</span><span lang="en">The first project will appear here.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer><a href="https://futuriskcycle.id">futuriskcycle.id</a></footer>
 
 <script src="lang.js"></script>
+<script src="filter.js"></script>
 </body>
 </html>
